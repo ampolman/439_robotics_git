@@ -2,7 +2,7 @@
 
 Used for version control and file sharing between linux, windows, and mac systems
 
-To run ros:
+To run ros, first run this command:
 
 source /opt/ros/jazzy/setup.bash
 

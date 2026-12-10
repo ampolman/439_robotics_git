@@ -1,0 +1,45 @@
+/**:  # This can be used to set parameters in any namespace, any node. 
+# command_xarm:  # This is used for a single node. 
+  ros__parameters:
+    # Parameters for ME439 Robot (Hiwonder xArm 1S) using RRRRRR structure with zyyxyx rotations (x forward, y left, z up)
+    # Frequency to compute new commands (Hz) 
+    command_frequency: 5
+    # Indices and ID numbers of the Hiwonder Bus Servos, from base to tip
+    bus_servo_indices_base_to_tip: [0,1,2,3,4,5,6]  # increasing order from ground to endpoint. The last one is the Gripper. 
+    bus_servo_IDs_base_to_tip: [6,5,4,7,3,2,1] # Servo ID is programmed into the servo itself and is usually written on it. Register your ID numbers here. 
+    bus_servo_startup_cmds_base_to_tip: [500,500,500,500,116,500,90]  # commands for returning to the startup pose. 
+    joint_startup_angs_base_to_tip: [0., -1.5707, 1.5707, 0., -1.5707, 0., 0.]   # angles for returning to the startup pose. Here in Radians
+    
+    # Reference angles (radians) and reference commands (some known angle and cmd that match)
+    reference_angles_0_to_6: [0., -1.57, 1.57, 0., 0., 0., 0.] 
+    reference_commands_0_to_6: [500,500,500,505,490,500,90]
+    # Gains and signs. Typical gain is 1000 counts across 4.18879 rad (240 deg): 238.7324 cnt/rad. Might differ slightly. Gripper (last one) is different. 
+    calibration_gains_rad_to_cmd_0_to_6: [238.7324, 238.7324, 238.7324, 238.7324, 238.7324, 238.7324, 331.0436]
+    calibration_signs_rad_to_cmd_0_to_6: [1,-1,1,-1,1,1,1]
+    # Command limits (inherently 0 to 1000 inclusive; set tighter limits here if needed)
+    command_mins_0_to_6: [0,120,140,0,0,0,90]
+    command_maxs_0_to_6: [1000,870,880,1000,1000,1000,610]
+    # Rotational Axis limits (radians) (kinematic limits for planning)
+    angle_mins_0_to_6: [-2.62, -3.14, 0., -1.92, -1.75, -1.92,  0.]
+    angle_maxs_0_to_6: [2.62, 0., 3.14, 1.92, 1.75, 1.92, 1.57]
+    
+# # Kinematic parameters. Some for Inverse Kinematics only, others for Forward Kinematics also.
+# /**:
+  # ros__parameters:
+    # Speed for controlled movement
+    endpoint_speed: 0.05
+    # Height offset (for safety: do dry runs in the air: suggest 0.02 m up)
+    vertical_offset: 0.02
+    # Sign of positive rotations w.r.t. the +y axis
+    y_rotation_sign: 1 # Could otherwise be -1 if using 'positive rotations about the -y axis'
+    # Frame offsets to successive links (units: m)
+    frame_offset_01: [0., 0., 0.074]
+    frame_offset_12: [0.010, 0., 0.]
+    frame_offset_23: [0.101, 0., 0.]
+    frame_offset_34: [0.0627, 0., 0.0758]
+    frame_offset_45: [0., 0., 0.]
+    frame_offset_56: [0., 0., 0.]    # Define the Frame 6 ('fingers') origin to coincide with the 3-4 and 4-5 axes ("spherical wrist").
+    # Location of the end effector centerpoint relative to the wrist center
+    endpoint_offset_in_frame_6: [0.133, 0., -0.003]  # forward from 'wrist' to center of gripper (when Gripper is OPEN)
+    gripper_arm_length: 0.030  # length of the gripper arm - controls change of endpoint position when open vs. closed (and anything in between). 
+    

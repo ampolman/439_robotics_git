@@ -1,0 +1,49 @@
+aruco_node:
+  ros__parameters:
+    camera_index: 0
+    width: 1280
+    height: 960
+    rate_hz: 20.0
+    marker_side_length: 0.061     # meters - measure your printed marker
+    marker_id: -1                 # -1 = any marker (lowest id wins); set to a specific id to lock on
+    dictionary: DICT_6X6_250
+    calibration_dir: ''           # '' = installed share/aruco_ball_picker/config
+    show_image: false
+    smoothing_alpha: 0.9
+
+ball_node:
+  ros__parameters:
+    calibration_dir: ''
+    hsv_lower: [45, 100, 50]
+    hsv_upper: [90, 255, 210]
+    min_area: 500.0
+    ball_center_height: 0.02     # set to ball radius (m) for the sphere center rather than ground projection
+    max_pose_age: 1.0
+    show_image: true
+    robot_origin: [-0.145, 0.0, 0.0]   # robot frame origin in the marker frame (m)
+    robot_yaw_deg: 270.0             # robot axes rotation about marker z (deg)
+    
+ball_thrower:
+  ros__parameters:
+    grasp_height: 0.03      # m, lower in small steps until it grips the ball
+    descend_speed: 0.015    # m/s, only used for the final descent
+
+    # ---- Throwing (JOINT angles in rad: [base, shoulder, elbow, forearm, wrist, fingers, gripper])
+    thrower_homing_joints: [0.0, -2.36, 0.07, 0.0, 0.0, 0.0, 0.0]   # elbow 0.07, not 0: see note above
+    throw_speed: 6.0          # rad/s, shoulder only. Start low (1.0) for the first tests
+    homing_speed: 0.5         # rad/s, slow joint moves (to thrower_homing, and back home)
+    release_shoulder: -1.57    # rad, gripper opens when the shoulder passes this (vertical = -1.571)
+    release_lead: 0.5         # rad, open this much EARLIER to offset the gripper's opening lag
+    throw_end_shoulder: -0.25  # rad, where the sweep stops (0 = upper arm horizontal, forward)
+    homing_hold: 1.0          # s, settle at thrower_homing before throwing
+    post_throw_hold: 0.3      # s, pause after the sweep before returning home
+
+color_ball_picker:
+  ros__parameters:
+    grasp_height: 0.03
+    descend_speed: 0.015
+    
+    
+    
+    
+    
